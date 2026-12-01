@@ -51,7 +51,8 @@ export function errorHandler(
     res.status(400).json({
       ok: false,
       error: "So'rov ma'lumotlari noto'g'ri",
-      details: err.errors.map((e) => `${e.path.join(".") || "body"}: ${e.message}`),
+      // zod 4 da ZodError.errors olib tashlangan — o'rniga .issues
+      details: err.issues.map((e) => `${e.path.join(".") || "body"}: ${e.message}`),
     });
     return;
   }
