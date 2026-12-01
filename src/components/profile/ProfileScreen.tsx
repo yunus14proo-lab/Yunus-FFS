@@ -101,7 +101,6 @@ export default function ProfileScreen() {
 
           <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[20px] bg-ember-grad shadow-ember-sm">
             {user?.photo_url ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={user.photo_url}
                 alt={displayName}
