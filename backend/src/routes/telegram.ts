@@ -4,6 +4,7 @@ import { createLogger } from "../lib/logger.js";
 import { asyncHandler } from "../middleware/errors.js";
 import { STATUS_EMOJI, STATUS_LABELS } from "../services/orderService.js";
 import { changeOrderStatus } from "../services/statusService.js";
+import { sendWelcome } from "../services/botChat.js";
 import { answerCallback, parseCallbackData } from "../services/telegram.js";
 import { formatOrderCode } from "../types/index.js";
 
@@ -34,6 +35,18 @@ interface Update {
   message?: { text?: string; chat: { id: number; type: string; title?: string } };
 }
 
+/**
+ * "/start", "/start payload", "/start@ffs_bot" — hammasi /start.
+ * Boshqa buyruqning prefiksi ("/startup") tasodifan tushib qolmasligi uchun
+ * keyingi belgi bo'shliq yoki @ ekanini tekshiramiz.
+ */
+function isStartCommand(text: string): boolean {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("/start")) return false;
+  const rest = trimmed.slice("/start".length);
+  return rest === "" || rest.startsWith(" ") || rest.startsWith("@");
+}
+
 telegramRouter.post(
   "/telegram/webhook",
   asyncHandler(async (req, res) => {
@@ -56,7 +69,24 @@ telegramRouter.post(
       );
     }
 
-    // --- 3. Tugma bosilgan bo'lsa ---
+    // --- 3. /start — kutib oluvchi xabar + Mini App tugmasi ---
+    const message = update.message;
+    if (message?.text && isStartCommand(message.text)) {
+      // sendWelcome hech qachon xato tashlamaydi, lekin javobni
+      // kutib o'tirmasdan ham 200 qaytarishimiz mumkin emas —
+      // Telegram bir vaqtning o'zida bitta so'rovni kutadi.
+      const state = await sendWelcome(
+        message.chat.id,
+        message.chat.type === "private",
+      );
+      if (state !== "SENT") {
+        log.warn(`/start javobi holati: ${state} (chat ${message.chat.id})`);
+      }
+      res.json({ ok: true });
+      return;
+    }
+
+    // --- 4. Tugma bosilgan bo'lsa ---
     const callback = update.callback_query;
     if (!callback?.data) {
       res.json({ ok: true });

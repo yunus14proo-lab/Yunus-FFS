@@ -18,6 +18,7 @@
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
     "telegram:setup": "tsx scripts/setup-webhook.ts",
+    "telegram:menu": "tsx scripts/set-menu-button.ts",
     "telegram:preview": "tsx scripts/preview-receipt.ts",
     "telegram:chatid": "tsx scripts/find-chat-id.ts"
   },

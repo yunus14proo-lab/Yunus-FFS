@@ -59,6 +59,13 @@ export const env = {
     publicBaseUrl: pick("PUBLIC_BASE_URL", "APP_URL"),
   },
 
+  /** Telegram Mini App (frontend) manzili — /start tugmasi shu yerga olib boradi */
+  miniApp: {
+    url:
+      pick("MINI_APP_URL", "FFS_MINI_APP_URL", "WEB_APP_URL", "TELEGRAM_WEB_APP_URL") ||
+      "https://yunus-ffs-fnn1.vercel.app",
+  },
+
   security: {
     adminToken: pick("ADMIN_API_TOKEN", "ADMIN_TOKEN"),
     verifyInitData: bool(pick("VERIFY_TELEGRAM_INIT_DATA")),
@@ -79,6 +86,12 @@ export const usePrisma = env.databaseUrl.length > 0;
 /** Oshxona guruhiga yuborish sozlanganmi */
 export const telegramConfigured =
   env.telegram.botToken.length > 0 && env.telegram.kitchenChatId.length > 0;
+
+/**
+ * Telegram Web App tugmasi FAQAT HTTPS manzilni qabul qiladi.
+ * Noto'g'ri bo'lsa tugmasiz xabar yuboramiz, bot qulab tushmaydi.
+ */
+export const miniAppUrlValid = env.miniApp.url.startsWith("https://");
 
 /**
  * Ishga tushganda sozlamalar holatini bir marta chop etish uchun.
@@ -105,6 +118,7 @@ export function describeConfig(
     cors: env.corsOrigins.length > 0 ? env.corsOrigins.join(", ") : "(hammasi)",
     botToken: env.telegram.botToken ? "sozlangan ✓" : "bo'sh ✗",
     kitchenChatId: env.telegram.kitchenChatId || "bo'sh ✗",
+    miniApp: miniAppUrlValid ? env.miniApp.url : `${env.miniApp.url} (HTTPS emas ✗)`,
     oshxonaGuruhi: telegramConfigured ? "ulangan ✓" : "ulanmagan (SKIPPED)",
     adminToken: env.security.adminToken ? "sozlangan ✓" : "bo'sh ✗",
     initDataTekshiruvi: env.security.verifyInitData ? "yoqilgan" : "o'chirilgan",
