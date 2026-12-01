@@ -1,0 +1,3 @@
+# Prisma Migrate uchun provider qulfi.
+# Bu fayl git'da saqlanadi — uni qo'lda o'zgartirmang.
+provider = "postgresql"
