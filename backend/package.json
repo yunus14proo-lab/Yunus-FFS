@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "prisma generate && tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
     "postinstall": "prisma generate",
@@ -21,20 +21,28 @@
     "telegram:preview": "tsx scripts/preview-receipt.ts",
     "telegram:chatid": "tsx scripts/find-chat-id.ts"
   },
+  "//": [
+    "Render (va shunga o'xshash hostinglar) build paytida NODE_ENV=production",
+    "qo'yadi, shuning uchun 'npm install' devDependencies'ni O'TKAZIB YUBORADI.",
+    "'npm run build' esa tsc + @types/* ga, 'postinstall' esa prisma CLI ga",
+    "muhtoj. Shuning uchun build uchun kerak bo'lgan hamma narsa",
+    "dependencies ichida turadi. devDependencies'da faqat lokal ishlab",
+    "chiqish uchun kerak bo'lgan tsx qoldi."
+  ],
   "dependencies": {
     "@prisma/client": "6.2.1",
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/node": "22.10.7",
     "cors": "2.8.5",
     "dotenv": "16.4.7",
     "express": "4.21.2",
     "helmet": "8.0.0",
+    "prisma": "6.2.1",
+    "typescript": "5.7.3",
     "zod": "3.24.1"
   },
   "devDependencies": {
-    "@types/cors": "2.8.17",
-    "@types/express": "4.17.21",
-    "@types/node": "22.10.7",
-    "prisma": "6.2.1",
-    "tsx": "4.19.2",
-    "typescript": "5.7.3"
+    "tsx": "4.19.2"
   }
 }
