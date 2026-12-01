@@ -1,3 +1,7 @@
+// Zod xato xabarlarini o'zbekchaga o'tkazadi (nojo'ya ta'sir uchun,
+// birinchi parse'dan oldin bajarilishi kerak).
+import "./lib/zodUz.js";
+
 import cors from "cors";
 import express from "express";
 import type { Express } from "express";
